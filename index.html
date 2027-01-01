@@ -44,6 +44,7 @@ footer .two button{min-height:52px;font-size:17px;border-width:2px}
 .won svg{width:116px}
 @media(max-height:600px){h2.q{font-size:28px}.lead{font-size:18px;margin-bottom:6px}.mood{margin-top:12px;font-size:26px}.note{font-size:16px;padding:8px 12px}}
 #juegos{min-height:231px}
+#brand{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 </style></head><body><main>
 <nav hidden><button id="home"></button><button id="skip"></button><button id="back"></button></nav>
 <div id="app"></div>
@@ -110,7 +111,7 @@ function show(){save();const v=S.view;t=T[S.lang];
  ({home,play,won})[v]();
  scrollTo(0,0);const h=app.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 function home(){
- app.innerHTML=`<div class="top"><span>Iramala Games</span><div class="lang" role="group" aria-label="${t.lang}"><button id="en" lang="en" aria-pressed="${S.lang==='en'}">English</button><button id="es" lang="es" aria-pressed="${S.lang==='es'}">Español</button></div></div><h1>${NAME}</h1><p>${t.intro}</p>${crowd()}<div class="stack"><label><input type="checkbox" id="clean" ${S.clean?'checked':''}>${t.clean}</label>${S.cur?`<button id="cont">${t.cont}</button>`:''}<button class="main" id="start">${t.start}</button></div>`;
+ app.innerHTML=`<div class="top"><a id="brand" href="https://iramala.com/${S.lang==='es'?'?lang=es':''}">Iramala Games</a><div class="lang" role="group" aria-label="${t.lang}"><button id="en" lang="en" aria-pressed="${S.lang==='en'}">English</button><button id="es" lang="es" aria-pressed="${S.lang==='es'}">Español</button></div></div><h1>${NAME}</h1><p>${t.intro}</p>${crowd()}<div class="stack"><label><input type="checkbox" id="clean" ${S.clean?'checked':''}>${t.clean}</label>${S.cur?`<button id="cont">${t.cont}</button>`:''}<button class="main" id="start">${t.start}</button></div>`;
  for(const l in T)on(l,()=>{S.lang=l;history.replaceState(null,'',location.pathname);show();$(l).focus()});
  $('clean').addEventListener('change',e=>{S.clean=e.target.checked;save()});
  on('cont',()=>go({view:S.over?'won':'play'}));on('start',start)}
