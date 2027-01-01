@@ -9,7 +9,7 @@ Static site: no build step, server or cookies. Progress stays in the player’s 
 - **Try it:** open `index.html`.
 - **Edit the questions:** `questions.js`.
 - **Change the name:** `NAME` in `index.html`, and the title and description at the top of the file.
-- **Look:** `ink.css` and `ink.js`, the same two files in every Irreflection Games game.
+- **Look:** `ink.css` and `ink.js`, the same two files in every Iramala game.
 - **Publish:** every push to `main` goes live through GitHub Pages.
 
 The “More games” list is edited in `juegos.js` in [de-que-libro-es](https://github.com/sergiorozalen/de-que-libro-es).
