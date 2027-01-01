@@ -87,7 +87,7 @@ function show(){save();const v=S.view;
  ({home,play,won})[v]();
  scrollTo(0,0);const h=app.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 function home(){
- app.innerHTML=`<div class="brand">Iramala</div><h1>${NAME}</h1><p>One of you reads. Everyone puts a hand up. If you haven’t done it, your hand <s aria-hidden="true">wobbles</s> <span class="hand">goes down.</span> The last hand up wins, and has some explaining to do.</p>${crowd}<div class="stack"><label><input type="checkbox" id="clean" ${S.clean?'checked':''}>Keep it clean</label>${S.cur?'<button id="cont">Carry on where we were</button>':''}<button class="main" id="start">Hands up, everyone</button></div>`;
+ app.innerHTML=`<div class="brand">Iramala Games</div><h1>${NAME}</h1><p>One of you reads. Everyone puts a hand up. If you haven’t done it, your hand <s aria-hidden="true">wobbles</s> <span class="hand">goes down.</span> The last hand up wins, and has some explaining to do.</p>${crowd}<div class="stack"><label><input type="checkbox" id="clean" ${S.clean?'checked':''}>Keep it clean</label>${S.cur?'<button id="cont">Carry on where we were</button>':''}<button class="main" id="start">Hands up, everyone</button></div>`;
  $('clean').addEventListener('change',e=>{S.clean=e.target.checked;save()});
  on('cont',()=>go({view:S.over?'won':'play'}));on('start',start)}
 function play(){S.over=false;save();
