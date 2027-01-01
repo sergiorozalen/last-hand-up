@@ -75,7 +75,7 @@ function draw(level,avoid){const pool=ALL.filter(x=>x.level===level&&!(S.clean&&
  if(!l.length)return draw(level%3+1,avoid.length>=ALL.length/2?[]:avoid);
  const c=l[Math.floor(Math.random()*l.length)];S.used=[...S.used,c.q];return{cur:c.q,level:c.level}}
 const seen=()=>[...S.past.map(p=>p.cur),S.cur];
-const start=()=>{S.past=[];S.kept=[];go({view:'play',void:false,...draw(1,[])})};
+const start=()=>{window.IRAMALA?.count?.('start');S.past=[];S.kept=[];go({view:'play',void:false,...draw(1,[])})};
 // One raised hand, drawn in thick round lines, printed in a colour and then in dots.
 const hand=(x,y,r,k,c,d)=>{const g=s=>`<g stroke="${s}" stroke-linecap="round" fill="none"><path stroke-width="15" d="M-20-62-31-116M-7-66-10-132M8-66 11-130M22-62 32-112"/><path stroke-width="17" d="M-16-26-46-62"/><path stroke-width="44" stroke-linejoin="round" d="M-3-50 3-50 4-28-2-28Z"/><path stroke-width="37" stroke-linecap="butt" d="M0-30V260"/></g>`;
  return`<g filter="url(#rough)" style="mix-blend-mode:multiply"><g transform="translate(${x} ${y}) rotate(${r}) scale(${k} ${Math.abs(k)})">${g(c)}<g transform="translate(6 5)">${g(`url(#${d})`)}</g></g></g>`};
@@ -97,7 +97,7 @@ function play(){S.over=false;save();
  on('next',()=>step({kept,void:false,...draw(levelFor(n+1),seen())}));
  // Everyone out: they all come back, and the next one is a level easier.
  on('none',()=>step({void:true,...draw(Math.max(1,S.level-1),seen())}));
- on('one',()=>step({view:'won',kept,void:false}))}
+ on('one',()=>{window.IRAMALA?.count?.('finish');step({view:'won',kept,void:false})})}
 function won(){S.over=true;save();
  app.innerHTML=`<div class="won"><div style="padding:22px 0 26px 4px"><h2 class="stamp" style="font-size:clamp(28px,9.2vw,60px);white-space:nowrap;padding:10px 16px 12px">Last<br>hand up</h2></div>${lone}</div><p>Read this out slowly. In front of witnesses, you have:</p><ul class="did">${S.kept.map(q=>`<li>${q}</li>`).join('')}</ul><p>Everyone else picks one. <span class="hand">We want the whole story.</span></p><div class="stack"><button class="main" id="again">Hands up again</button></div>`;
  on('again',start)}
